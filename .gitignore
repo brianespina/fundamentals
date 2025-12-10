@@ -1,0 +1,80 @@
+#-----------------------------------------------------------
+# Compiled object files, static and dynamic libraries
+#-----------------------------------------------------------
+*.o
+*.obj
+*.lo
+*.la
+*.a
+*.lib
+*.so
+*.so.*
+*.dylib
+*.dll
+
+#-----------------------------------------------------------
+# Executables
+#-----------------------------------------------------------
+*.exe
+*.out
+*.app
+
+#-----------------------------------------------------------
+# Debug / profiling files
+#-----------------------------------------------------------
+*.dSYM/
+*.su
+*.gcno
+*.gcda
+*.gcov
+*.prof
+*.stackdump
+
+#-----------------------------------------------------------
+# Build system outputs
+#-----------------------------------------------------------
+
+# Make
+Makefile.in
+*.mk
+*.dep
+
+# Autotools
+/autom4te.cache/
+/aclocal.m4
+/compile
+/config.guess
+/config.sub
+/config.h.in
+/configure
+/depcomp
+/install-sh
+/missing
+
+# CMake
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+CTestTestfile.cmake
+Makefile
+build/
+_build/
+out/
+
+#-----------------------------------------------------------
+# Editor / OS files
+#-----------------------------------------------------------
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+
+# Vim
+*.swp
+*.swo
+
+# VS Code
+.vscode/
+
