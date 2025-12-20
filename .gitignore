@@ -58,6 +58,7 @@ cmake_install.cmake
 CTestTestfile.cmake
 Makefile
 build/
+dist/
 _build/
 out/
 

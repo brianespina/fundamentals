@@ -97,16 +97,43 @@ int main() {
       create_job(1, 1, 8, 8), create_job(2, 2, 4, 4), create_job(3, 3, 9, 9),
       create_job(4, 6, 5, 5), create_job(5, 7, 2, 2),
   };
-  int total_jobs = 5;
-
+  int const total_jobs = 5;
+  int finished = 0;
   Queue job_q = create_queue();
+
   int time = 0;
   int val;
+  Job job;
+  Job *cpu = NULL;
 
-  while (total_jobs > 0) {
-    printf("%d\n", time);
+  while (finished < total_jobs) {
 
-    total_jobs--;
+    // enqueue time of arrival
+    for (int i = 0; i < total_jobs; i++) {
+
+      if (jobs[i].arrival_time == time) {
+        printf("Queued job %d, on time %d\n", jobs[i].id, time);
+        enqueue(&job_q, jobs[i]);
+      }
+    }
+    // add job to cpu
+    if (cpu == NULL && job_q.size > 0) {
+      dequeue(&job_q, &job);
+      cpu = &jobs[job.id - 1];
+      cpu->remaining_time--;
+      printf("CPU started job on %d, ID: %d\n", time, cpu->id);
+    }
+
+    if (cpu != NULL) {
+      cpu->remaining_time--;
+
+      if (cpu->remaining_time == 0) {
+        printf("finished job %d, Time: %d\n", cpu->id, time);
+        finished++;
+        cpu = NULL;
+      }
+    }
+
     time++;
   }
 
