@@ -33,11 +33,162 @@ void print_backwards_pa(int *arr, int len) {
   }
 }
 
+int linear_search(int *arr, int len, int val) {
+  for (int i = 0; i < len; i++) {
+    if (arr[i] == val) {
+      return i;
+    }
+  }
+  return -1;
+}
+
+int binary_search(int *arr, int len, int val) {
+  int l = 0;
+  int r = len - 1;
+
+  while (l <= r) {
+    int median = l + (r - l) / 2;
+
+    if (arr[median] == val) {
+      return median;
+    }
+
+    if (arr[median] < val) {
+      l = median + 1;
+    } else {
+      r = median - 1;
+    }
+  }
+
+  return -1;
+}
+
+void prefix_sum(int const *arr, int *psum, int len) {
+  int sum = 0;
+  for (int i = 0; i < len; i++) {
+    sum += arr[i];
+    psum[i] = sum;
+  }
+}
+
+// find maximum
+int sw_max(int const *arr, int len, int k) {
+  int max = 0;
+  for (int i = 0; i < k; i++) {
+    max += arr[i];
+  }
+  int curr = max;
+
+  for (int i = k; i < len; i++) {
+    curr = curr - arr[i - k] + arr[i];
+    if (curr > max)
+      max = curr;
+  }
+  return max;
+}
+
+void bubble_sort(int *arr, int len) {
+  for (int i = 0; i < len - 1; i++) {
+    for (int j = 0; j < len - i - 1; j++) {
+      if (arr[j] > arr[j + 1]) {
+        // swap
+        int temp = arr[j];
+        arr[j] = arr[j + 1];
+        arr[j + 1] = temp;
+      }
+    }
+  }
+}
+
+void selection_sort(int *arr, int len) {
+  for (int i = 0; i < len; i++) {
+    int min_idx = i;
+    for (int j = i + 1; j < len; j++) {
+      if (arr[j] < arr[min_idx]) {
+        min_idx = j;
+      }
+    }
+    int temp = arr[i];
+    arr[i] = arr[min_idx];
+    arr[min_idx] = temp;
+  }
+}
+
+void insertion_sort(int *arr, int len) {
+  for (int i = 1; i < len; i++) {
+    int key = arr[i];
+    int j = i - 1;
+
+    while (j >= 0 && arr[j] > key) {
+      arr[j + 1] = arr[j];
+      j--;
+    }
+
+    arr[j + 1] = key;
+  }
+}
+
+void merge(int *arr, int l, int mid, int r) {
+  int left[mid - l + 1];
+  int right[r - mid];
+
+  for (int i = l; i <= mid; i++) {
+    left[i - l] = arr[i];
+  }
+
+  for (int j = mid + 1; j <= r; j++) {
+    right[j - mid - 1] = arr[j];
+  }
+
+  int i = 0;
+  int j = 0;
+  int k = l;
+
+  while (i < mid - l + 1 && j < r - mid) {
+    if (left[i] < right[j]) {
+      arr[k] = left[i];
+      i++;
+    } else {
+      arr[k] = right[j];
+      j++;
+    }
+    k++;
+  }
+
+  while (i < mid - l + 1) {
+    arr[k] = left[i];
+    i++;
+    k++;
+  }
+
+  while (j < r - mid) {
+    arr[k] = right[j];
+    j++;
+    k++;
+  }
+}
+
+void mergeSort(int *arr, int l, int r) {
+  if (l < r) {
+    int mid = l + (r - l) / 2;
+
+    mergeSort(arr, l, mid);
+    mergeSort(arr, mid + 1, r);
+    merge(arr, l, mid, r);
+  }
+}
+
 int main(void) {
-  int arr[] = {3, 2, 7, 1, 1, 1, 6};
+  int arr[] = {55, 2, 14, 1, 40, 45, 5};
   int len = 7;
-  print_backwards(arr, len);
-  print_backwards_pa(arr, len);
+
+  printf("Before: ");
+  print_array(arr, len);
+
+  mergeSort(arr, 0, len - 1);
+
+  printf("After: ");
+  print_array(arr, len);
 
   return EXIT_SUCCESS;
 }
