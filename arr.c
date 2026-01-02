@@ -132,12 +132,11 @@ void merge(int *arr, int l, int mid, int r) {
   int left[mid - l + 1];
   int right[r - mid];
 
-  for (int i = l; i <= mid; i++) {
-    left[i - l] = arr[i];
+  for (int i = 0; i < mid - l + 1; i++) {
+    left[i] = arr[l + i];
   }
-
-  for (int j = mid + 1; j <= r; j++) {
-    right[j - mid - 1] = arr[j];
+  for (int j = 0; j < r - mid; j++) {
+    right[j] = arr[j + mid + 1];
   }
 
   int i = 0;
@@ -178,17 +177,39 @@ void mergeSort(int *arr, int l, int r) {
   }
 }
 
+int partition(int *arr, int low, int high) {
+  int pivot = arr[high];
+  int i = low - 1;
+
+  for (int j = low; j < high; j++) {
+    if (arr[j] <= pivot) {
+      i++;
+      int temp = arr[i];
+      arr[i] = arr[j];
+      arr[j] = temp;
+    }
+  }
+
+  i++;
+  int temp = arr[i];
+  arr[i] = pivot;
+  arr[high] = temp;
+
+  return i;
+}
+
+void quick_sort(int *arr, int low, int high) {
+  if (low < high) {
+    int pivot = partition(arr, low, high);
+    quick_sort(arr, low, pivot - 1);
+    quick_sort(arr, pivot + 1, high);
+  }
+}
+
 int main(void) {
-  int arr[] = {55, 2, 14, 1, 40, 45, 5};
-  int len = 7;
-
-  printf("Before: ");
-  print_array(arr, len);
-
-  mergeSort(arr, 0, len - 1);
-
-  printf("After: ");
-  print_array(arr, len);
+  int arr[] = {5, 2, 8, 1, 9, 3};
+  quick_sort(arr, 0, 5);
+  print_array(arr, 6);
 
   return EXIT_SUCCESS;
 }
